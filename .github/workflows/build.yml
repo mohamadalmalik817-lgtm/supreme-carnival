@@ -21,6 +21,7 @@ jobs:
       - run: python3 scripts/configure_platforms.py
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
       - name: Build Android test APK
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
@@ -41,6 +42,7 @@ jobs:
       - run: flutter create --platforms=windows --org com.chinesecenter --project-name center_inventory .
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
       - name: Build Windows test release
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
