@@ -1,0 +1,16 @@
+name: center_inventory
+description: Chinese Center warehouse inventory
+publish_to: 'none'
+version: 1.2.0+3
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+  mobile_scanner: ^6.0.0
+  shared_preferences: ^2.3.3
+flutter:
+  uses-material-design: true
