@@ -18,6 +18,14 @@ jobs:
         with:
           channel: stable
       - run: flutter create --platforms=android --org com.chinesecenter --project-name center_inventory .
+      - name: Remove only untracked Flutter scaffold files
+        shell: bash
+        run: |
+          for file in test/widget_test.dart analysis_options.yaml; do
+            if [ -f "$file" ] && ! git ls-files --error-unmatch -- "$file" >/dev/null 2>&1; then
+              rm -- "$file"
+            fi
+          done
       - run: python3 scripts/configure_platforms.py
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
@@ -40,6 +48,14 @@ jobs:
         with:
           channel: stable
       - run: flutter create --platforms=windows --org com.chinesecenter --project-name center_inventory .
+      - name: Remove only untracked Flutter scaffold files
+        shell: bash
+        run: |
+          for file in test/widget_test.dart analysis_options.yaml; do
+            if [ -f "$file" ] && ! git ls-files --error-unmatch -- "$file" >/dev/null 2>&1; then
+              rm -- "$file"
+            fi
+          done
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
